@@ -7,6 +7,8 @@ class Admin(Document):
     email=StringField(unique=True,sparse=True)
     # student_identification_number=StringField(unique=True,sparse=True)
     password=StringField(required=True)
+    student_common_password=StringField(default="")
+    teacher_common_password=StringField(default="")
     auth_token=StringField()
     disabled=BooleanField(default=False)
     is_deleted=BooleanField(default=False)

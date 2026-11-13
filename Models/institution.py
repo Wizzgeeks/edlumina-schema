@@ -43,6 +43,8 @@ class Institution(Document):
     teacher_permissions = ListField(
         EmbeddedDocumentField(TeachersPermissions)
     )
+    student_common_password = StringField(default="")
+    teacher_common_password = StringField(default="")
     is_deleted = BooleanField(default=False)
     disabled=BooleanField(default=False)
     created_at = DateTimeField(default=lambda: datetime.now(timezone.utc))
