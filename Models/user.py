@@ -89,6 +89,7 @@ class Users(Document):
             "name": self.name,
             "email": self.email if self.email else "",
             "register_no": self.register_no if self.register_no else "",
+            "grade": self.grade if getattr(self, "grade", None) else "",
             "disabled": self.disabled if self.disabled else False,
             "is_ai_eval_enabled": self.is_ai_eval_enabled if self.is_ai_eval_enabled else False,
             "temp_password": self.temp_password if getattr(self, "temp_password", None) else "",

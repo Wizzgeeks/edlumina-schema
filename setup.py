@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="edlumina-schema",
-    version="2.3.9",
+    version="2.4.0",
     description="Schema for Flask Admin and User backends",
     author="wizzgeeks",
     author_email="",
