@@ -50,6 +50,7 @@ class Users(Document):
             # "institution": self.institution.to_json() if self.institution else None,
             # "course": self.course.to_json() if self.course else None,
             # "batch": self.batch.to_json() if self.batch else None,
+           "batch_id": str(self.batch.id) if self.batch else None,
            "batch_name": self.batch.name if self.batch else None,
            "batch_assigned": True if self.batch else False,
             "name": self.name,

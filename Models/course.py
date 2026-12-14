@@ -10,6 +10,7 @@ class Course(Document):
     key = StringField(required=True, unique=True)
     board = StringField()
     class_name = StringField()
+    institution_type = StringField(choices=["school", "college", "both"], default="both")
     is_deleted = BooleanField(default=False)
     active_recall_interval_days= IntField(default=0)
     pass_percentage=IntField(default=80)
@@ -43,4 +44,5 @@ class Course(Document):
             "total_number_quizes": self.total_number_quizes,
             "board": self.board if getattr(self, 'board', None) else "",
             "class_name": self.class_name if getattr(self, 'class_name', None) else "",
+            "institution_type": getattr(self, 'institution_type', None) or "both",
         }
