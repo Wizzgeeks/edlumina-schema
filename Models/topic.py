@@ -13,7 +13,10 @@ class Topic(Document):
     active_recall_interval_days= IntField(default=1)
     created_by=StringField()
     updated_by = StringField()
-    total_number_quizes=IntField(default=0)
+    total_number_quizes=IntField(default=5)
+    remembering_percentage=IntField(default=30)
+    understanding_percentage=IntField(default=40)
+    apply_percentage=IntField(default=30)
     created_at = DateTimeField(default=lambda: datetime.now(timezone.utc))
     updated_at = DateTimeField(default=lambda: datetime.now(timezone.utc))
 
@@ -33,5 +36,8 @@ class Topic(Document):
             "updated_at": self.updated_at,
             "active_recall_interval_days":self.active_recall_interval_days,
             "total_number_quizes":self.total_number_quizes,
+            "remembering_percentage": getattr(self, 'remembering_percentage', 30) if getattr(self, 'remembering_percentage', None) is not None else 30,
+            "understanding_percentage": getattr(self, 'understanding_percentage', 40) if getattr(self, 'understanding_percentage', None) is not None else 40,
+            "apply_percentage": getattr(self, 'apply_percentage', 30) if getattr(self, 'apply_percentage', None) is not None else 30,
         }
     
