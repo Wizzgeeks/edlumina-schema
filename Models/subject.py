@@ -10,6 +10,11 @@ class Subject(Document):
     is_deleted = BooleanField(default=False)
     active_recall_interval_days= IntField(default=1)
     total_number_quizes=IntField(default=5)
+    pass_percentage=IntField(default=80)
+    remembering_percentage=IntField(default=30)
+    understanding_percentage=IntField(default=40)
+    apply_percentage=IntField(default=30)
+    hots_percentage=IntField(default=0)
 
     created_by=StringField()
     updated_by = StringField()
@@ -30,6 +35,11 @@ class Subject(Document):
             "key": self.key,
             "is_deleted": self.is_deleted,
             "total_number_quizes": self.total_number_quizes,
+            "pass_percentage": getattr(self, 'pass_percentage', 80) if getattr(self, 'pass_percentage', None) is not None else 80,
+            "remembering_percentage": getattr(self, 'remembering_percentage', 30) if getattr(self, 'remembering_percentage', None) is not None else 30,
+            "understanding_percentage": getattr(self, 'understanding_percentage', 40) if getattr(self, 'understanding_percentage', None) is not None else 40,
+            "apply_percentage": getattr(self, 'apply_percentage', 30) if getattr(self, 'apply_percentage', None) is not None else 30,
+            "hots_percentage": getattr(self, 'hots_percentage', 0) if getattr(self, 'hots_percentage', None) is not None else 0,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
         }
