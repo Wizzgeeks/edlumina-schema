@@ -14,7 +14,7 @@ class Subtopic(Document):
     sequence=IntField(default=0)
     is_deleted=BooleanField(default=False)
     active_recall_interval_days = IntField(default=1)
-    total_number_quizes=IntField(default=5)
+    total_number_quizes=IntField(default=0)
 
     created_by=StringField()
     updated_by=StringField()
@@ -39,6 +39,6 @@ class Subtopic(Document):
             "created_at": self.created_at,
             "updated_at": self.updated_at,
             "active_recall_interval_days":self.active_recall_interval_days,
-            "total_number_quizes":self.total_number_quizes,
+            **({"total_number_quizes": self.total_number_quizes} if (self.total_number_quizes or 0) > 0 else {}),
         }
 
