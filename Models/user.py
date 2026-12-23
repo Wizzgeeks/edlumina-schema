@@ -1,6 +1,7 @@
 from Models.institution import Institution
 from Models.course import Course
 from Models.batches import Batches
+from Models.subject import Subject
 from mongoengine import Document, ReferenceField, DateTimeField, BooleanField, CASCADE, StringField,ListField,DictField,IntField
 from datetime import datetime, timezone
 
@@ -9,6 +10,7 @@ class Users(Document):
     institution=ReferenceField(Institution, reverse_delete_rule=CASCADE)
     course=ReferenceField(Course, reverse_delete_rule=CASCADE)
     batch=ReferenceField(Batches, reverse_delete_rule=CASCADE)
+    subjects=ListField(ReferenceField(Subject, reverse_delete_rule=CASCADE), default=list)
     name=StringField(required=True)
     email=StringField(unique=True,sparse=True)
     register_no=StringField(unique=True,sparse=True)
