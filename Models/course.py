@@ -3,6 +3,7 @@ from datetime import datetime,timezone
 from Models.initialOnboardingTest import InitialOnboardingTest
 
 class Course(Document):
+    meta = {"strict": False}
     initialOnboardingTest=ReferenceField(InitialOnboardingTest,reverse_delete_rule=NULLIFY)
     psychometricTest=ReferenceField(InitialOnboardingTest,reverse_delete_rule=NULLIFY)
     iqTest=ReferenceField(InitialOnboardingTest,reverse_delete_rule=NULLIFY)
