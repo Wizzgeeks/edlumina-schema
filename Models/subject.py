@@ -1,6 +1,6 @@
 
 from Models.course import Course
-from mongoengine import Document,StringField,ReferenceField,DateTimeField,BooleanField,CASCADE,IntField
+from mongoengine import Document,StringField,ReferenceField,DateTimeField,BooleanField,CASCADE,IntField,DictField
 from datetime import datetime,timezone
 
 class Subject(Document):

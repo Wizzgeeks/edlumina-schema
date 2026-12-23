@@ -1,4 +1,4 @@
-from mongoengine import Document,StringField,IntField,DateTimeField,BooleanField,ReferenceField,NULLIFY
+from mongoengine import Document,StringField,IntField,DictField,DateTimeField,BooleanField,ReferenceField,NULLIFY
 from datetime import datetime,timezone
 from Models.initialOnboardingTest import InitialOnboardingTest
 
@@ -22,7 +22,6 @@ class Course(Document):
         "apply": {"enabled": True, "percentage": 30},
         "hots": {"enabled": False, "percentage": 0},
     })
-    s
     publish=BooleanField(default=False)
     created_by=StringField()
     updated_by = StringField()
