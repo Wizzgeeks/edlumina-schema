@@ -13,6 +13,16 @@ class Course(Document):
     institution_type = StringField(choices=["school", "college", "both"], default="both")
     is_deleted = BooleanField(default=False)
     active_recall_interval_days= IntField(default=0)
+    total_number_quizes = IntField(default=5)
+    pass_percentage = IntField(default=80)
+    downgrade_percentage = IntField(default=50)
+    bloom_layers = DictField(default=lambda: {
+        "remembering": {"enabled": True, "percentage": 30},
+        "understanding": {"enabled": True, "percentage": 40},
+        "apply": {"enabled": True, "percentage": 30},
+        "hots": {"enabled": False, "percentage": 0},
+    })
+    s
     publish=BooleanField(default=False)
     created_by=StringField()
     updated_by = StringField()
@@ -38,6 +48,15 @@ class Course(Document):
             "created_at": self.created_at,
             "updated_at": self.updated_at,
             "active_recall_interval_days":self.active_recall_interval_days,
+            "total_number_quizes": getattr(self, 'total_number_quizes', 5),
+            "pass_percentage": getattr(self, 'pass_percentage', 80),
+            "downgrade_percentage": getattr(self, 'downgrade_percentage', 50),
+            "bloom_layers": getattr(self, 'bloom_layers', None) or {
+                "remembering": {"enabled": True, "percentage": 30},
+                "understanding": {"enabled": True, "percentage": 40},
+                "apply": {"enabled": True, "percentage": 30},
+                "hots": {"enabled": False, "percentage": 0},
+            },
             "board": self.board if getattr(self, 'board', None) else "",
             "class_name": self.class_name if getattr(self, 'class_name', None) else "",
             "institution_type": getattr(self, 'institution_type', None) or "both",
